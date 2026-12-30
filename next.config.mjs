@@ -31,6 +31,17 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    const privateBriefHeaders = [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+      { key: 'Cache-Control', value: 'no-store, private' },
+    ]
+    return [
+      { source: '/for/:path*', headers: privateBriefHeaders },
+      { source: '/api/for/:path*', headers: privateBriefHeaders },
+    ]
+  },
   async redirects() {
     return permanentRedirects.map(([source, destination]) => ({
       source,
